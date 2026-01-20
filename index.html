@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cosmic Explorer - STEM Project</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="An interactive STEM space exploration app for 6th graders. Explore the solar system, learn about planets, and discover constellations with AI-powered guidance." />
+  <meta name="keywords" content="STEM, space, solar system, planets, constellations, education, science, astronomy" />
+  <meta name="author" content="Cosmic Explorer Team" />
+
+  <!-- Open Graph / Facebook / iMessage / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kayden-9a5b3.web.app/" />
+  <meta property="og:title" content="Cosmic Explorer - Interactive Space STEM Project" />
+  <meta property="og:description"
+    content="Explore the solar system, learn about planets, and discover constellations with AI-powered guidance. A fun STEM learning experience!" />
+  <meta property="og:image" content="https://kayden-9a5b3.web.app/og-image.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:site_name" content="Cosmic Explorer" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://kayden-9a5b3.web.app/" />
+  <meta name="twitter:title" content="Cosmic Explorer - Interactive Space STEM Project" />
+  <meta name="twitter:description"
+    content="Explore the solar system, learn about planets, and discover constellations with AI-powered guidance!" />
+  <meta name="twitter:image" content="https://kayden-9a5b3.web.app/og-image.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #050508;
+      color: white;
+      overflow-x: hidden;
+      /* Mobile optimizations */
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: manipulation;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    html {
+      overscroll-behavior: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0a14;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+
+    .star-field {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes atmosphere-pulse {
+
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(1.05);
+      }
+    }
+
+    .animate-atmosphere {
+      animation: atmosphere-pulse 6s ease-in-out infinite;
+    }
+
+    .animate-float {
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* Orbital Animations */
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes counter-spin {
+      from {
+        transform: rotate(360deg);
+      }
+
+      to {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* 3D Utilities */
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    .rotate-x-\[65deg\] {
+      transform: rotateX(65deg);
+    }
+
+    .rotate-x-\[-65deg\] {
+      transform: rotateX(-65deg);
+    }
+
+    .-translate-z-\[10px\] {
+      transform: translateZ(-10px);
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      /* scrollbar-width is for Firefox; webkit fallback above handles Chrome/Safari */
+    }
+
+    .progress-bar {
+      width: var(--progress);
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fade-in 0.8s ease-out forwards;
+    }
+
+    /* AsteroidDodger Styles */
+    .tactical-grid-bg {
+      background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .scanline-bg {
+      background-image: linear-gradient(0deg, transparent 39px, rgba(255, 255, 255, 0.5) 40px);
+    }
+
+    .ship-cursor {
+      left: var(--ship-pos);
+      transform: translateX(-50%);
+    }
+
+    .asteroid-entity {
+      left: var(--ast-x);
+      top: var(--ast-y);
+      transform: translateX(-50%);
+    }
+
+    .starfield-bg {
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.33.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.560.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1"
+  }
+}
+</script>
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
