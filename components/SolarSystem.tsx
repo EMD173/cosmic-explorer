@@ -100,13 +100,13 @@ const SolarSystem: React.FC<SolarSystemProps> = ({ onPlanetSelect, exploredPlane
                         <div className="bg-black/40 p-2 md:p-3 rounded-xl border border-white/5 text-center flex-1 md:flex-none">
                             <span className="text-[8px] md:text-[10px] font-bold text-blue-400 uppercase tracking-widest">Speed</span>
                             <div className="text-lg md:text-2xl font-mono text-white">{timeScale.toFixed(1)}x</div>
-                            <input type="range" min="0.1" max="10" step="0.1" value={timeScale} onChange={(e) => setTimeScale(parseFloat(e.target.value))} className="w-full mt-1 md:mt-2 h-2 md:h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500" />
+                            <input type="range" min="0.1" max="10" step="0.1" value={timeScale} onChange={(e) => setTimeScale(parseFloat(e.target.value))} aria-label="Time scale" title="Adjust simulation speed" className="w-full mt-1 md:mt-2 h-2 md:h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500" />
                         </div>
                         <div className="flex gap-2">
-                            <button onClick={() => setIsPaused(!isPaused)} className="p-3 md:p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 flex justify-center hover:bg-white/10 min-w-[44px] min-h-[44px] items-center">
+                            <button onClick={() => setIsPaused(!isPaused)} aria-label={isPaused ? "Play" : "Pause"} title={isPaused ? "Play" : "Pause"} className="p-3 md:p-2 rounded-xl bg-white/5 border border-white/10 text-gray-400 flex justify-center hover:bg-white/10 min-w-[44px] min-h-[44px] items-center">
                                 {isPaused ? <Play size={18} fill="currentColor" /> : <Pause size={18} fill="currentColor" />}
                             </button>
-                            <button onClick={() => setShowLabels(!showLabels)} className={`p-3 md:p-2 rounded-xl border flex justify-center transition-all min-w-[44px] min-h-[44px] items-center ${showLabels ? 'bg-blue-600 border-blue-500 text-white' : 'bg-white/5 border-white/10 text-gray-400'}`}>
+                            <button onClick={() => setShowLabels(!showLabels)} aria-label={showLabels ? "Hide labels" : "Show labels"} title={showLabels ? "Hide labels" : "Show labels"} className={`p-3 md:p-2 rounded-xl border flex justify-center transition-all min-w-[44px] min-h-[44px] items-center ${showLabels ? 'bg-blue-600 border-blue-500 text-white' : 'bg-white/5 border-white/10 text-gray-400'}`}>
                                 <Tag size={18} />
                             </button>
                         </div>
